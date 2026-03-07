@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+
+{% block title %}Declaration — Commons Collective{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="page-header-inner">
+        <div class="section-label">CopyFarLeft Licensing</div>
+        <h1>COMMONS LABOUR<br>DECLARATION (CLD-1.0)</h1>
+        <p class="subtitle">
+            Our formal declaration of the principles that guide our licensing
+            efforts and our commitment to collective production.
+        </p>
+    </div>
+</div>
+
+<!-- Sub-nav for CopyFarLeft section -->
+<div class="sub-nav">
+    <a href="{{ url_for('main.copyfarleft') }}">Concept Note</a>
+    <a href="{{ url_for('main.commons_labour_license') }}">Commons Labour License</a>
+    <a href="{{ url_for('main.declaration') }}" class="active">Declaration</a>
+</div>
+
+<div class="article-wrap">
+    <!-- Declaration Form Header -->
+
+
+    <div class="toc">
+        <div class="toc-title">Declaration Sections</div>
+        <ol>
+            <li><a href="#purpose">1. Purpose of Declaration</a></li>
+            <li><a href="#scope">2. Scope of Coverage</a></li>
+            <li><a href="#conditions">3. License and Conditions</a></li>
+            <li><a href="#steward">4. Commons Steward</a></li>
+            <li><a href="#legal">5. Legal Standing & Jurisdiction</a></li>
+            <li><a href="#affirmation">6. Affirmation</a></li>
+        </ol>
+    </div>
+
+    <!-- Declaration Form Header -->
+    <form action="{{ url_for('main.joinus') }}" method="POST">
+        <input type="hidden" name="source" value="declaration">
+        <div class="declaration-form-header body-text">
+            <div class="form-group-wrap">
+                <div class="form-group">
+                    <label for="decl_date">Date of Declaration</label>
+                    <input type="date" id="decl_date" name="decl_date" class="decl-input">
+                </div>
+                <div class="form-group">
+                    <label for="decl_name">Declarant Name</label>
+                    <input type="text" id="decl_name" name="name" placeholder="Your full legal name" class="decl-input"
+                        required>
+                </div>
+                <div class="form-group">
+                    <label for="decl_affiliation">Affiliation (if any)</label>
+                    <input type="text" id="decl_affiliation" name="college_name"
+                        placeholder="Organization / Collective (optional)" class="decl-input">
+                </div>
+                <div class="form-group">
+                    <label for="decl_contact">Email / Contact</label>
+                    <input type="email" id="decl_contact" name="email" placeholder="email@example.com"
+                        class="decl-input" required>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── Section 1 ──────────────────────────────────────────────── -->
+        <div class="body-text" id="purpose">
+            <h3>1. Purpose of Declaration</h3>
+            <p>I, <input type="text" name="purpose_name" class="inline-input" placeholder="Declarant Name"
+                    aria-label="Declarant Name">, make
+                this declaration freely and voluntarily, affirming that all creative, technical, intellectual,
+                artistic, or organizational labour I contribute without expectation of wage or profit is governed by the
+                <strong>Commons Labour License (CLL-1.0)</strong>.
+            </p>
+            <p>This declaration ensures that all my voluntary work shall remain part of the commons—freely usable for
+                cooperation, learning, and public good—and protected from exploitative use without reciprocity.</p>
+        </div>
+
+        <!-- ── Section 2 ──────────────────────────────────────────────── -->
+        <div class="body-text" id="scope">
+            <h3>2. Scope of Coverage</h3>
+            <p>This declaration applies to:</p>
+            <ul>
+                <li>All works, datasets, writings, code, designs, media, or other contributions produced by me
+                    voluntarily
+                    or as part of a cooperative, mutual-aid, or commons-aligned initiative.</li>
+                <li>All such works created before, on, or after the date of this declaration, unless specifically
+                    excluded
+                    in writing.</li>
+                <li>All derivative or related works evolving from these contributions, wherever and however distributed.
+                </li>
+            </ul>
+            <p>This declaration shall remain valid for the entirety of my life and, upon my death, its terms shall
+                continue
+                to protect my contributions in perpetuity within the commons.</p>
+        </div>
+
+        <!-- ── Section 3 ──────────────────────────────────────────────── -->
+        <div class="body-text" id="conditions">
+            <h3>3. License and Conditions</h3>
+            <p>All works covered by this declaration are governed by the Commons Labour License (CLL-1.0), whose key
+                principles are:</p>
+            <ul>
+                <li><strong>Peer Production</strong>: Anyone may use, study, share, or adapt the work for cooperative,
+                    educational, non-profit, or civic purposes.</li>
+                <li><strong>Reciprocity</strong>: Any person or entity deriving profit or proprietary benefit from the
+                    work
+                    must provide reciprocity (not less than 5% of gross benefit, or equivalent value) to the
+                    contributing
+                    collective or its steward.</li>
+                <li><strong>Anti-Exploitation</strong>: No entity operating on capitalist, rent-seeking, or
+                    wage-exploiting
+                    models may use the work without explicit Commons Steward consent.</li>
+                <li><strong>Ethical Use</strong>: The work shall not be used for surveillance, militarization,
+                    environmental
+                    harm, or human-rights violations.</li>
+                <li><strong>Attribution</strong>: Proper credit shall be given to me and, where applicable, to the
+                    collective body of contributors.</li>
+            </ul>
+        </div>
+
+        <!-- ── Section 4 ──────────────────────────────────────────────── -->
+        <div class="body-text" id="steward">
+            <h3>4. Commons Steward (Optional)</h3>
+            <p>I designate the following as my Commons Steward for the purposes of mediation, reciprocity, and
+                collective
+                governance. If no steward is specified, stewardship of my voluntary works shall rest with a recognized
+                Commons Trust or equivalent cooperative body acting in the public interest.</p>
+
+            <div class="form-group-stack">
+                <div class="form-group">
+                    <label for="steward_name">Steward Name</label>
+                    <input type="text" id="steward_name" name="steward_name" class="decl-input">
+                </div>
+                <div class="form-group">
+                    <label for="steward_org">Organization / Collective</label>
+                    <input type="text" id="steward_org" name="steward_org" class="decl-input">
+                </div>
+                <div class="form-group">
+                    <label for="steward_contact">Steward Contact</label>
+                    <input type="text" id="steward_contact" name="steward_contact" class="decl-input">
+                </div>
+            </div>
+        </div>
+
+        <!-- ── Section 5 ──────────────────────────────────────────────── -->
+        <div class="body-text" id="legal">
+            <h3>5. Legal Standing & Jurisdiction</h3>
+            <p>This declaration is made in good faith under the principles of Commons Law, Cooperative Justice, and the
+                Solidarity Economy, as recognized by moral and contractual law.</p>
+            <p>Disputes or interpretations arising under this declaration shall follow the dispute-resolution framework
+                described in the Commons Labour License (CLL-1.0), including Commons Mediation and, if necessary,
+                arbitration under the Arbitration and Conciliation Act 1996 or an equivalent local statute.</p>
+        </div>
+
+        <!-- ── Section 6 ──────────────────────────────────────────────── -->
+        <div class="body-text" id="affirmation">
+            <h3>6. Affirmation</h3>
+            <p>By signing this declaration, I affirm that:</p>
+            <ul>
+                <li>My voluntary labour is part of the commons.</li>
+                <li>I gift its use to humanity under the principles of reciprocity, fairness, and solidarity.</li>
+                <li>No commercial or exploitative entity may appropriate its value without giving back to the commons.
+                </li>
+            </ul>
+
+            <p class="form-intent">This declaration shall serve as a permanent and binding record of intent for all
+                current
+                and future voluntary work.</p>
+
+            <div class="form-group-stack">
+                <div class="form-group">
+                    <label for="signed_at">Signed At</label>
+                    <input type="text" id="signed_at" name="location" placeholder="City / Place" class="decl-input">
+                </div>
+                <div class="form-group">
+                    <label for="sig_date">Signature Date</label>
+                    <input type="date" id="sig_date" name="sig_date" class="decl-input">
+                </div>
+                <div class="form-group">
+                    <label for="sig_name">Signature (type your full name)</label>
+                    <input type="text" id="sig_name" name="say_something" placeholder="Typed full name"
+                        class="decl-input">
+                </div>
+                <div class="form-group">
+                    <label for="printed_name">Printed Name</label>
+                    <input type="text" id="printed_name" name="printed_name" class="decl-input">
+                </div>
+                <div class="form-group">
+                    <label for="witness">Witness Name & Signature</label>
+                    <input type="text" id="witness" name="witness" class="decl-input">
+                </div>
+
+                <div class="form-check">
+                    <input type="checkbox" id="public_name" name="public_name">
+                    <label for="public_name">I agree to display my name publicly (optional).</label>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-large">SUBMIT DECLARATION</button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+{% endblock %}

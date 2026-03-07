@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Login — Commons Collective{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="page-header-inner">
+        <div class="section-label">Admin</div>
+        <h1>LOGIN</h1>
+        <p class="subtitle">
+            Please enter your credentials to access the dashboard.
+        </p>
+    </div>
+</div>
+
+<div class="article-wrap">
+    <div class="form-wrap" style="max-width: 400px; margin: 0 auto;">
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert" style="color: #ff4444; margin-bottom: 1rem; padding: 0.5rem; border: 1px solid #ff4444;">{{
+            message }}</div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <form action="{{ url_for('main.login') }}" method="POST">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Password" required>
+            </div>
+            <button class="btn btn-primary" type="submit" style="width: 100%;">Login</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

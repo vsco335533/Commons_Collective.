@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block title %}Commons Labour License — CopyFarLeft — Commons Collective{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-inner">
+    <div class="section-label">CopyFarLeft Licensing</div>
+    <h1>COMMONS LABOUR<br>LICENSE (CLL-1.0)</h1>
+    <p class="subtitle">
+      A reciprocal license designed to protect collective labour from extractive
+      capital and ensure the sustainability of the commons.
+    </p>
+  </div>
+</div>
+
+<!-- Sub-nav for CopyFarLeft section -->
+<div class="sub-nav">
+  <a href="{{ url_for('main.copyfarleft') }}">Concept Note</a>
+  <a href="{{ url_for('main.commons_labour_license') }}" class="active">Commons Labour License</a>
+  <a href="{{ url_for('main.declaration') }}">Declaration</a>
+</div>
+
+<div class="article-wrap">
+  <div class="toc">
+    <div class="toc-title">License Sections</div>
+    <ol>
+      <li><a href="#defs">1. Definitions</a></li>
+      <li><a href="#grant">2. Grant of Rights</a></li>
+      <li><a href="#reciprocity">3. Reciprocity and Commercial Use</a></li>
+      <li><a href="#attribution">4. Attribution</a></li>
+      <li><a href="#ethics">5. Ethical and Ecological Use</a></li>
+      <li><a href="#stewardship">6. Commons Stewardship</a></li>
+      <li><a href="#termination">7. Termination</a></li>
+      <li><a href="#mediation">8. Mediation and Jurisdiction</a></li>
+      <li><a href="#liability">9. Limitation of Liability</a></li>
+      <li><a href="#versioning">10. Versioning and Updates</a></li>
+      <li><a href="#misc">11. Miscellaneous</a></li>
+    </ol>
+  </div>
+
+  <!-- ── Section 1 ──────────────────────────────────────────────── -->
+  <div class="body-text" id="defs">
+    <h3>1. Definitions</h3>
+    <p>1.1. <strong>“Work”</strong> means any creative, intellectual, technical, or material output covered under this
+      license, including data, text, software, design, research, art, or documentation.</p>
+    <p>1.2. <strong>“Contributor”</strong> means any individual or collective who has contributed voluntary,
+      cooperative, or solidarity-based labour without wage-based compensation.</p>
+    <p>1.3. <strong>“Commons-Aligned Entity”</strong> means any person, cooperative, non-profit, educational, civic, or
+      public-interest organization acting without extractive or exploitative intent.</p>
+    <p>1.4. <strong>“Capitalist Entity”</strong> means any organization or individual operating primarily for profit
+      through shareholder returns, rent extraction, or wage-labour exploitation.</p>
+    <p>1.5. <strong>“Reciprocity”</strong> means fair contribution to the collective (not less than 5% of gross benefit)
+      through monetary return, labour, infrastructure, or in-kind contributions.</p>
+    <p>1.6. <strong>“Commons Steward”</strong> means the designated body responsible for coordinating reciprocity,
+      mediation, and compliance.</p>
+  </div>
+
+  <!-- ── Section 2 ──────────────────────────────────────────────── -->
+  <div class="body-text" id="grant">
+    <h3>2. Grant of Rights</h3>
+    <p>Commons-Aligned Entities are granted a perpetual, worldwide, royalty-free license to use, reproduce, modify, and
+      distribute the Work for educational, civic, cooperative, or non-profit purposes, subject to reciprocity and
+      attribution requirements.</p>
+  </div>
+
+  <!-- ── Section 3 ──────────────────────────────────────────────── -->
+  <div class="body-text" id="reciprocity">
+    <h3>3. Reciprocity and Commercial Use</h3>
+    <p>3.1. Any entity deriving commercial or proprietary benefit must:</p>
+    <ul>
+      <li>Publicly disclose the nature of use;</li>
+      <li>Provide reciprocity as defined in 1.5;</li>
+      <li>Release derivative works under this same license.</li>
+    </ul>
+    <p>3.2. Capitalist Entities may not use the Work without:</p>
+    <ul>
+      <li>Written consent from the Commons Steward, and</li>
+      <li>A signed Commons Reciprocity Agreement.</li>
+    </ul>
+    <p>3.3. Failure to comply constitutes a material breach.</p>
+  </div>
+
+  <!-- ── Section 4 ──────────────────────────────────────────────── -->
+  <div class="body-text" id="attribution">
+    <h3>4. Attribution</h3>
+    <p>You must credit Contributors and include the notice: <em>This work is licensed under the Commons Labour License
+        (CLL-1.0).</em></p>
+  </div>
+
+  <!-- ── Section 5 ──────────────────────────────────────────────── -->
+  <div class="body-text" id="ethics">
+    <h3>5. Ethical and Ecological Use</h3>
+    <p>The Work may not be used for harm to human rights, communities, or ecosystems. Prohibited uses include:</p>
+    <ul>
+      <li>Military or surveillance technologies;</li>
+      <li>Predatory financial systems;</li>
+      <li>Environmental exploitation;</li>
+      <li>Discriminatory or oppressive applications.</li>
+    </ul>
+  </div>
+
+  <!-- ── Section 6 ──────────────────────────────────────────────── -->
+  <div class="body-text" id="stewardship">
+    <h3>6. Commons Stewardship</h3>
+    <p>Contributors may appoint Commons Collective as Steward to coordinate reciprocity, manage redistribution, and
+      mediate disputes. If no steward is designated, contributions go to a recognized Commons Trust.</p>
+  </div>
+
+  <!-- ── Section 7 ──────────────────────────────────────────────── -->
+  <div class="body-text" id="termination">
+    <h3>7. Termination</h3>
+    <p>Violation of Sections 3, 4, or 5 terminates the license. Rights cease immediately until written consent from the
+      Steward is granted after curing breaches.</p>
+  </div>
+
+  <!-- ── Section 8 ──────────────────────────────────────────────── -->
+  <div class="body-text" id="mediation">
+    <h3>8. Mediation and Jurisdiction</h3>
+    <p>Disputes must undergo Commons Mediation. If unresolved in 60 days, they proceed to binding arbitration under the
+      Arbitration and Conciliation Act, 1996 (India) or equivalent.</p>
+  </div>
+
+  <!-- ── Section 9 ──────────────────────────────────────────────── -->
+  <div class="body-text" id="liability">
+    <h3>9. Limitation of Liability</h3>
+    <p>The Work is provided “as is,” without warranty. Contributors and Stewards are not liable for any damages arising
+      from use.</p>
+  </div>
+
+  <!-- ── Section 10 ─────────────────────────────────────────────── -->
+  <div class="body-text" id="versioning">
+    <h3>10. Versioning and Updates</h3>
+    <p>This is Version 1.0. Future versions may be issued by Commons Collective and must uphold principles of protecting
+      commons labour, reciprocity, anti-exploitation, and ecological responsibility.</p>
+  </div>
+
+  <!-- ── Section 11 ─────────────────────────────────────────────── -->
+  <div class="body-text" id="misc">
+    <h3>11. Miscellaneous</h3>
+    <p>Interpretation should uphold the intent of preserving commons labour. Modifications require written agreement.
+      Moral rights remain unaffected.</p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+
+{% block title %}Commons Collective — Home{% endblock %}
+
+{% block content %}
+<!-- ── Hero ────────────────────────────────────────────────── -->
+<section class="hero">
+	<div class="hero-inner">
+		<div>
+			<div class="hero-eyebrow">The Commons is our struggle</div>
+			<h1>COMMONS<em>COLLECTIVE</em></h1>
+			<div class="hero-divider"></div>
+			<p class="hero-lead">
+				A platform of peers committed to placing the Commons at the heart of social change —
+				through theory, praxis, and the collective production of a world beyond capital.
+			</p>
+		</div>
+		<div class="hero-graphic">
+			<div class="hero-stat">
+				<div class="num">∞</div>
+				<div class="label">Commons belong to all</div>
+			</div>
+			<div class="hero-stat">
+				<div class="num">6</div>
+				<div class="label">Pillars of People-Powered Production</div>
+			</div>
+			<div class="hero-stat">
+				<div class="num">2020</div>
+				<div class="label">Founded, Hyderabad</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- ── About / Intro ────────────────────────────────────────── -->
+<section class="content-section">
+	<div class="section-label">Who We Are</div>
+	<h2 class="section-title">What Is Commons <span class="accent">Collective?</span></h2>
+	<div class="body-text">
+		<p>
+			Commons Collective is a platform built on the principles of cooperation, equity, and sustainability.
+			We envision a world where the people have direct control over the means of production, where the
+			fruits of our labour are shared equitably, and where collective decision-making guides our actions.
+		</p>
+		<p>
+			From the enclosures of land and water resources to the contemporary netarchical methods of
+			extracting value from digital platforms, the Commons has always been a significant component
+			of the process of wealth accumulation. We unite our efforts as a collective to place the Commons
+			at the centre of social change.
+		</p>
+	</div>
+
+	<div class="pull-quote">
+		<p>"Creativity of each for the benefit of all — this is the ultimate condition where we would
+			like to see the journey of commons reach."</p>
+	</div>
+</section>
+
+<!-- ── Six Tenets ────────────────────────────────────────────── -->
+<section class="content-section">
+	<div class="section-label">Our Principles</div>
+	<h2 class="section-title">Six Tenets of <span class="accent">People-Powered</span> Production</h2>
+	<div class="cards-grid">
+		<div class="card">
+			<div class="card-num">01</div>
+			<div class="card-title">People-Powered Production</div>
+			<div class="card-body">Production should be in the hands of the people — organised through the Commons, free
+				from the constraints of profit-driven enterprise.</div>
+		</div>
+		<div class="card">
+			<div class="card-num">02</div>
+			<div class="card-title">Collaborative Design & Planning</div>
+			<div class="card-body">Through inclusive and participatory processes, we collectively design and plan
+				production that aligns with our shared values and sustainable development goals.</div>
+		</div>
+		<div class="card">
+			<div class="card-num">03</div>
+			<div class="card-title">Equitable Distribution</div>
+			<div class="card-body">We reject unequal distribution of wealth. The benefits of collective production are
+				shared among all members, addressing systemic disparities.</div>
+		</div>
+		<div class="card">
+			<div class="card-num">04</div>
+			<div class="card-title">Sustainability & Stewardship</div>
+			<div class="card-body">The Commons must be managed responsibly for current and future generations. We commit
+				to preserving the environment and adopting regenerative practices.</div>
+		</div>
+		<div class="card">
+			<div class="card-num">05</div>
+			<div class="card-title">Open Knowledge & Collaboration</div>
+			<div class="card-body">Freely sharing information, skills, and resources fosters collective learning,
+				innovation, and empowerment to tackle complex challenges together.</div>
+		</div>
+		<div class="card">
+			<div class="card-num">06</div>
+			<div class="card-title">Democratic Governance</div>
+			<div class="card-body">Transparent and inclusive governance ensures the voices of all members are heard —
+				collectively determining priorities and shaping the direction of production.</div>
+		</div>
+	</div>
+</section>
+
+<!-- ── Navigation cards ──────────────────────────────────────── -->
+<section class="content-section">
+	<div class="section-label">Explore</div>
+	<h2 class="section-title">Engage with Our <span class="accent">Work</span></h2>
+	<div class="nav-cards">
+		<a href="{{ url_for('main.ideology') }}" class="nav-card">
+			<div class="nc-label">Theory</div>
+			<div class="nc-title">Ideology of Commons</div>
+			<div class="nc-desc">Peer production, copyfarleft, value transition — the theoretical foundations of our
+				praxis.</div>
+			<span class="nc-arrow">Read More →</span>
+		</a>
+		<a href="{{ url_for('main.manifesto') }}" class="nav-card">
+			<div class="nc-label">Politics</div>
+			<div class="nc-title">Manifesto</div>
+			<div class="nc-desc">Our political declaration — six parts on the struggle to place Commons at the centre of
+				social change.</div>
+			<span class="nc-arrow">Read More →</span>
+		</a>
+		<a href="{{ url_for('main.program') }}" class="nav-card">
+			<div class="nc-label">Action</div>
+			<div class="nc-title">Draft Program</div>
+			<div class="nc-desc">The concrete programmatic framework for building commons-based alternatives at every
+				scale.</div>
+			<span class="nc-arrow">Read More →</span>
+		</a>
+		<a href="{{ url_for('main.Camps') }}" class="nav-card">
+			<div class="nc-label">Learning</div>
+			<div class="nc-title">Camps</div>
+			<div class="nc-desc">Intensive theory-practice camps that train commoners in the tools of transformation.
+			</div>
+			<span class="nc-arrow">Read More →</span>
+		</a>
+		<a href="{{ url_for('main.copyfarleft') }}" class="nav-card">
+			<div class="nc-label">License</div>
+			<div class="nc-title">CopyFarLeft</div>
+			<div class="nc-desc">Our framework for protecting the commons from netarchical plunder through
+				class-conscious licensing.</div>
+			<span class="nc-arrow">Read More →</span>
+		</a>
+		<a href="{{ url_for('main.joinus') }}" class="nav-card">
+			<div class="nc-label">Participate</div>
+			<div class="nc-title">Join Us</div>
+			<div class="nc-desc">Become part of the collective. Contribute your labour, ideas, and energy to the
+				commons.</div>
+			<span class="nc-arrow">Join Now →</span>
+		</a>
+	</div>
+</section>
+
+<!-- ── Contact ────────────────────────────────────────────────── -->
+<section class="content-section" id="contact">
+	<div class="section-label">Contact</div>
+	<h2 class="section-title">Get in <span class="accent">Touch</span></h2>
+	<div class="body-text" style="margin-bottom: 2.5rem;">
+		<p>Write to us, collaborate with us, or just say hello.</p>
+	</div>
+	<div class="form-wrap">
+		<form action="{{ url_for('main.joinus') }}" method="POST">
+			<input type="hidden" name="source" value="contact">
+			<div class="form-group">
+				<label for="name">Name</label>
+				<input type="text" id="name" name="name" placeholder="Your name" required>
+			</div>
+			<div class="form-group">
+				<label for="email">Email</label>
+				<input type="email" id="email" name="email" placeholder="your@email.com" required>
+			</div>
+			<div class="form-group">
+				<label for="message">Message</label>
+				<textarea id="message" name="say_something" placeholder="Your message…" required></textarea>
+			</div>
+			<button class="btn btn-primary" type="submit">Send Message</button>
+		</form>
+	</div>
+</section>
+{% endblock %}

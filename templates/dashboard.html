@@ -1,0 +1,233 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard — Commons Collective{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="page-header-inner">
+        <div class="section-label">Admin</div>
+        <h1>DASHBOARD</h1>
+        <p class="subtitle">
+            Manage and view all form submissions from the collective.
+        </p>
+    </div>
+</div>
+
+<div class="article-wrap">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h2 style="margin: 0;">Form Submissions</h2>
+        <a href="{{ url_for('main.logout') }}" class="btn"
+            style="border: 1px solid var(--border); padding: 0.5rem 1rem;">Logout</a>
+    </div>
+
+    <!-- Tab Navigation -->
+    <div class="tabs">
+        <button class="tab-link active" onclick="openTab(event, 'JoinUs')">Join Us</button>
+        <button class="tab-link" onclick="openTab(event, 'Contact')">Contact</button>
+        <button class="tab-link" onclick="openTab(event, 'Declaration')">Declaration</button>
+    </div>
+
+    <!-- Tab Content: Join Us -->
+    <div id="JoinUs" class="tab-content active">
+        <div class="dashboard-table-wrap">
+            <table class="dashboard-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Location</th>
+                        <th>Skills</th>
+                        <th>Why Joined</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for resp in responses if resp.source == 'joinus' %}
+                    <tr>
+                        <td>{{ resp.id }}</td>
+                        <td><strong>{{ resp.name }}</strong></td>
+                        <td>{{ resp.email }}</td>
+                        <td>{{ resp.location }}</td>
+                        <td>{{ resp.college_name }}</td>
+                        <td>
+                            <div class="message-preview">{{ resp.say_something }}</div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Tab Content: Contact -->
+    <div id="Contact" class="tab-content">
+        <div class="dashboard-table-wrap">
+            <table class="dashboard-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Message</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for resp in responses if resp.source == 'contact' %}
+                    <tr>
+                        <td>{{ resp.id }}</td>
+                        <td><strong>{{ resp.name }}</strong></td>
+                        <td>{{ resp.email }}</td>
+                        <td>
+                            <div class="message-preview">{{ resp.say_something }}</div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Tab Content: Declaration -->
+    <div id="Declaration" class="tab-content">
+        <div class="dashboard-table-wrap">
+            <table class="dashboard-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Decl. Date</th>
+                        <th>Name</th>
+                        <th>Email / Contact</th>
+                        <th>Affiliation</th>
+                        <th>Steward Info</th>
+                        <th>Signed Details</th>
+                        <th>Witness</th>
+                        <th>Public</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for resp in responses if resp.source == 'declaration' %}
+                    {% set d = resp.parsed_data %}
+                    <tr>
+                        <td>{{ resp.id }}</td>
+                        <td style="white-space: nowrap;">{{ d.get('decl_date', '-') }}</td>
+                        <td><strong>{{ resp.name }}</strong></td>
+                        <td>{{ resp.email }}</td>
+                        <td>{{ resp.college_name }}</td>
+                        <td style="font-size: 0.8rem;">
+                            <div>{{ d.get('steward_name', '-') }}</div>
+                            <div style="color: var(--muted);">{{ d.get('steward_org', '') }}</div>
+                            <div style="color: var(--muted);">{{ d.get('steward_contact', '') }}</div>
+                        </td>
+                        <td style="font-size: 0.8rem;">
+                            <div><strong>At:</strong> {{ resp.location }}</div>
+                            <div><strong>Date:</strong> {{ d.get('sig_date', '-') }}</div>
+                            <div><strong>Sig:</strong> {{ resp.say_something }}</div>
+                        </td>
+                        <td>{{ d.get('witness', '-') }}</td>
+                        <td>
+                            {% if d.get('public_name') == 'on' %}
+                            <span style="color: #44ff44;">✓ Yes</span>
+                            {% else %}
+                            <span style="color: var(--muted);">✗ No</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .tabs {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 2rem;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .tab-link {
+        background: none;
+        border: none;
+        color: var(--muted);
+        padding: 0.8rem 1.5rem;
+        cursor: pointer;
+        font-family: var(--font-head);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-size: 0.85rem;
+        border-bottom: 2px solid transparent;
+        transition: all 0.3s ease;
+    }
+
+    .tab-link.active {
+        color: var(--white);
+        border-bottom-color: var(--accent);
+    }
+
+    .tab-content {
+        display: none;
+    }
+
+    .tab-content.active {
+        display: block;
+    }
+
+    .dashboard-table-wrap {
+        overflow-x: auto;
+        background: var(--dark);
+        border: 1px solid var(--border);
+    }
+
+    .dashboard-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+    }
+
+    .dashboard-table th,
+    .dashboard-table td {
+        padding: 1.2rem;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .dashboard-table th {
+        background: rgba(255, 255, 255, 0.03);
+        font-family: var(--font-head);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-size: 0.8rem;
+    }
+
+    .message-preview {
+        max-width: 300px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        color: var(--muted);
+    }
+
+    .message-preview:hover {
+        white-space: normal;
+        overflow: visible;
+    }
+</style>
+
+<script>
+    function openTab(evt, tabName) {
+        var i, tabcontent, tablinks;
+        tabcontent = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabcontent.length; i++) {
+            tabcontent[i].classList.remove("active");
+        }
+        tablinks = document.getElementsByClassName("tab-link");
+        for (i = 0; i < tablinks.length; i++) {
+            tablinks[i].classList.remove("active");
+        }
+        document.getElementById(tabName).classList.add("active");
+        evt.currentTarget.classList.add("active");
+    }
+</script>
+{% endblock %}

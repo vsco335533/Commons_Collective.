@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}Join Us — Commons Collective{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="page-header-inner">
+        <div class="section-label">Participate</div>
+        <h1>JOIN<br>THE COLLECTIVE</h1>
+        <p class="subtitle">
+            Contribute your labour, ideas, and energy to building the commons.
+            Every peer who joins strengthens the foundation.
+        </p>
+    </div>
+</div>
+
+<div class="article-wrap">
+    <div class="join-grid">
+
+        <!-- Left: Intro + Ways to Join -->
+        <div>
+            <div class="placeholder">
+                <div class="placeholder-icon">✦</div>
+                <div class="placeholder-label">Why Join Commons Collective?</div>
+                <p>Join a community of peers dedicated to social transformation. We offer a platform for collaboration,
+                    mutual aid, and the collective production of alternatives to capital.</p>
+            </div>
+
+            <div class="section-label" style="margin-top: 2.5rem;">Ways to Participate</div>
+            <div class="ways-to-join">
+                <div class="way-item">
+                    <div class="way-title">Contribute to Knowledge Commons</div>
+                    <div class="way-desc">Share your expertise, write articles, or help document our theories and
+                        praxis.</div>
+                </div>
+                <div class="way-item">
+                    <div class="way-title">Join a Local Working Group</div>
+                    <div class="way-desc">Get involved in physical projects and community organizing in your area.</div>
+                </div>
+                <div class="way-item">
+                    <div class="way-title">Attend Praxis Camp</div>
+                    <div class="way-desc">Participate in our intensive training sessions for commoners.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Sign-Up Form -->
+        <div>
+            <div class="section-label">Sign Up</div>
+            <h2 class="section-title" style="font-size: 1.8rem; margin-bottom: 1.5rem;">
+                Express <span class="accent">Interest</span>
+            </h2>
+            <div class="form-wrap">
+                <form action="{{ url_for('main.joinus') }}" method="POST">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" placeholder="Your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" name="location" placeholder="City, Country">
+                    </div>
+                    <div class="form-group">
+                        <label for="skills">Skills / Areas of Contribution</label>
+                        <input type="text" id="skills" name="college_name"
+                            placeholder="e.g. software, writing, organising…">
+                    </div>
+                    <div class="form-group">
+                        <label for="why">Why do you want to join?</label>
+                        <textarea id="why" name="say_something"
+                            placeholder="Tell us briefly why you want to join the collective…"
+                            style="min-height: 140px;"></textarea>
+                    </div>
+                    <button class="btn btn-primary" type="submit">Submit Expression of Interest</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block head %}
+<style>
+    .join-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 4rem;
+        align-items: start;
+    }
+
+    @media (max-width: 780px) {
+        .join-grid {
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+        }
+    }
+
+    .ways-to-join {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+        background: var(--border);
+        border: 1px solid var(--border);
+        margin-top: 2rem;
+    }
+
+    .way-item {
+        background: var(--dark);
+        padding: 1.5rem;
+    }
+
+    .way-item .way-title {
+        font-family: var(--font-head);
+        font-size: 0.95rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--white);
+        margin-bottom: 0.4rem;
+    }
+
+    .way-item .way-desc {
+        font-size: 0.9rem;
+        color: var(--muted);
+        line-height: 1.6;
+    }
+</style>
+{% endblock %}
