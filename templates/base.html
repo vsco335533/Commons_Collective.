@@ -11,7 +11,10 @@
 
 <body>
   <nav class="site-nav">
-    <a href="{{ url_for('main.home') }}" class="wordmark">COMMONS<span>COLLECTIVE</span></a>
+    <a href="{{ url_for('main.home') }}" class="brand-wrap">
+      <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Commons Collective Logo" class="brand-logo">
+      <div class="wordmark">COMMONS<span>COLLECTIVE</span></div>
+    </a>
     <ul class="nav-links" id="navLinks">
       <li><a href="{{ url_for('main.ideology') }}"
           class="{{ 'active' if request.path == url_for('main.ideology') }}">Ideology</a></li>

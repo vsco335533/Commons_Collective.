@@ -75,6 +75,40 @@ a {
   padding: 0 2rem;
 }
 
+.site-nav .brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+
+.site-nav .brand-logo {
+  height: 48px;
+  width: auto;
+  border-radius: 10px;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.6s ease;
+}
+
+.site-nav .brand-wrap:hover .brand-logo {
+  animation: bounceFlip 0.8s cubic-bezier(0.28, 0.84, 0.42, 1) forwards;
+  filter: drop-shadow(0 4px 10px rgba(228, 59, 59, 0.4));
+}
+
+@keyframes bounceFlip {
+  0% {
+    transform: perspective(600px) rotateY(0deg) translateY(0);
+  }
+
+  50% {
+    transform: perspective(600px) rotateY(180deg) translateY(-12px);
+  }
+
+  100% {
+    transform: perspective(600px) rotateY(360deg) translateY(0);
+  }
+}
+
 .site-nav .wordmark {
   font-family: var(--font-display);
   font-size: 1.6rem;
