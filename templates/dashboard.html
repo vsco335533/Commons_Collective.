@@ -13,7 +13,7 @@
     </div>
 </div>
 
-<div class="article-wrap">
+<div class="dashboard-wrap">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
         <h2 style="margin: 0;">Form Submissions</h2>
         <a href="{{ url_for('main.logout') }}" class="btn"
@@ -140,6 +140,15 @@
 </div>
 
 <style>
+    .dashboard-wrap {
+        max-width: 1600px;
+        margin: 3rem auto;
+        padding: 3rem 4rem 5rem;
+        background-color: var(--dark);
+        border: 1px solid var(--border);
+        border-radius: 4px;
+    }
+
     .tabs {
         display: flex;
         gap: 1rem;
@@ -230,4 +239,14 @@
         evt.currentTarget.classList.add("active");
     }
 </script>
+
+<style>
+    body {
+        background-color: var(--black);
+        background-image: url("{{ url_for('static', filename='images/cc-pattern.png') }}");
+        background-repeat: repeat;
+        background-attachment: fixed;
+        background-size: 400px;
+    }
+</style>
 {% endblock %}

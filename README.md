@@ -59,3 +59,5 @@ gunicorn --bind 0.0.0.0:8000 wsgi:app
 ```
 # Commons_collective.
 # Commons_Collective.
+Username: admin
+Password: admin123
