@@ -64,6 +64,9 @@ def joinus():
             user = Register(name=name, email=email, phone=phone, college_name=college_name, location=location, how_did_you_know=how_did_you_know, say_something=say_something, source=source, extra_data=extra_data)
             db.session.add(user)
             db.session.commit()
+            flash('Thank you for reaching out. Your submission has been received.', 'success')
+            return redirect(url_for('main.joinus'))
+        flash('Please provide both your name and email address.', 'error')
     return render_template('joinus.html')
 
 def login_required(f):

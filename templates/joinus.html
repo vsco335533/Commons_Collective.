@@ -19,9 +19,8 @@
 
         <!-- Left: Intro + Ways to Join -->
         <div>
-            <div class="placeholder">
-                <div class="placeholder-icon">✦</div>
-                <div class="placeholder-label">Why Join Commons Collective?</div>
+            <div class="notice-card">
+                <div class="notice-label">Why Join Commons Collective</div>
                 <p>Join a community of peers dedicated to social transformation. We offer a platform for collaboration,
                     mutual aid, and the collective production of alternatives to capital.</p>
             </div>
@@ -51,6 +50,13 @@
                 Express <span class="accent">Interest</span>
             </h2>
             <div class="form-wrap">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                {% for category, message in messages %}
+                <div role="alert" class="flash-message flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+                {% endif %}
+                {% endwith %}
                 <form action="{{ url_for('main.joinus') }}" method="POST">
                     <div class="form-group">
                         <label for="name">Name</label>
@@ -117,8 +123,8 @@
     .way-item .way-title {
         font-family: var(--font-head);
         font-size: 0.95rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
+        font-weight: 600;
+        letter-spacing: 0.03em;
         text-transform: uppercase;
         color: var(--white);
         margin-bottom: 0.4rem;
