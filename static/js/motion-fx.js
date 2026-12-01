@@ -792,6 +792,70 @@
     };
   }
 
+  /* ════════════════════════════════════════════════════════════
+     7. CC WATERMARKS — one small matte-black mark per section,
+        alternating sides, drawn by that section's scroll like the loader
+     ════════════════════════════════════════════════════════════ */
+
+  var WM_ANCHORS = '.content-section, .article-wrap > h2, .article-wrap > .part-header';
+  var WM_PATHS = [ // the loader's three paths (base.html #ccLoader)
+    ['wm-box', 'M2 2 H148 V148 H2 Z', 4],
+    ['wm-c1', 'M88.32 99.14 A20 20 0 1 0 88.32 124.86', 8],
+    ['wm-c2', 'M135.32 99.14 A20 20 0 1 0 135.32 124.86', 8]
+  ];
+
+  function buildMark(id, side) {
+    var paths = WM_PATHS.map(function (d) {
+      return '<path class="' + d[0] + '" pathLength="1" d="' + d[1] + '" stroke-width="' + d[2] + '"/>';
+    }).join('');
+    var wrap = document.createElement('div');
+    wrap.className = 'cc-watermark cc-watermark--' + side;
+    wrap.setAttribute('aria-hidden', 'true');
+    wrap.innerHTML =
+      '<svg viewBox="-4 -4 158 158" xmlns="http://www.w3.org/2000/svg" focusable="false">' +
+      // a narrow diagonal band of light: the glassy shine, only ever on the strokes
+      '<defs><linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="150" y2="150">' +
+      '<stop offset="0.4" stop-color="#fff" stop-opacity="0"/>' +
+      '<stop offset="0.5" stop-color="#fff" stop-opacity="0.3"/>' +
+      '<stop offset="0.6" stop-color="#fff" stop-opacity="0"/>' +
+      // the shine crosses corner to corner while the finished mark holds (60–80% of the loader's 2.8s)
+      '<animateTransform attributeName="gradientTransform" type="translate" dur="2.8s" repeatCount="indefinite"' +
+      ' values="-150 -150; -150 -150; 150 150; 150 150" keyTimes="0; 0.6; 0.8; 1"/>' +
+      '</linearGradient></defs>' +
+      '<g class="wm-body" stroke="#000">' + paths + '</g>' +
+      '<g class="wm-sheen" stroke="url(#' + id + ')">' + paths + '</g>' +
+      '</svg>';
+    return wrap;
+  }
+
+  // Each mark plays the loader's animation itself (CSS .is-playing, same keyframes),
+  // starting fresh as it comes on screen and stopping off screen.
+  function watermarks() {
+    var anchors = document.querySelectorAll(WM_ANCHORS);
+    if (!anchors.length) return;
+
+    Array.prototype.forEach.call(anchors, function (anchor, i) {
+      anchor.classList.add('cc-wm-anchor');
+      var mark = buildMark('cc-sheen-' + i, i % 2 ? 'right' : 'left');
+      anchor.appendChild(mark);
+      mark.style.opacity = '1'; // it sits among reveal targets: never inherit their hidden state
+
+      var svg = mark.querySelector('svg');
+      if (svg.pauseAnimations) svg.pauseAnimations(); // the shine waits for the strokes
+      if (reduce) return; // CSS shows it drawn and still
+
+      inView(mark, function () {
+        mark.classList.add('is-playing'); // CSS animations restart from their first frame
+        if (svg.setCurrentTime) svg.setCurrentTime(0); // keep the shine on the same cycle
+        if (svg.unpauseAnimations) svg.unpauseAnimations();
+        return function () {
+          mark.classList.remove('is-playing');
+          if (svg.pauseAnimations) svg.pauseAnimations();
+        };
+      }, { amount: 0.5 });
+    });
+  }
+
   /* ── Boot ─────────────────────────────────────────────────── */
   window.FX = { menuIn: menuIn, menuOut: menuOut, reduce: reduce };
 
@@ -812,5 +876,6 @@
   safe('scroll progress', scrollProgress);
   safe('forms', setupForms);
   safe('dashboard tabs', dashboardTabs);
+  safe('watermarks', watermarks);
   markReady();
 })();

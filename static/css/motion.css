@@ -154,6 +154,71 @@ html.cc-loading .page-wrap *::after {
   50% { opacity: .45; }
 }
 
+/* ── CC watermarks ─────────────────────────────────────────────
+   One small, flat, matte-black mark per section, alternating sides,
+   centred in the empty margin beside that section (motion-fx.js adds them).
+   The margin beside an element of width 100% is (100vw - 100%) / 2,
+   so its centre sits a quarter of that outside the element's edge. */
+.cc-wm-anchor {
+  position: relative;
+}
+
+.cc-watermark {
+  display: none;
+  position: absolute;
+  top: 50%;
+  width: 96px;
+  height: 96px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.cc-watermark--left {
+  left: calc((100vw - 100%) / -4);
+}
+
+.cc-watermark--right {
+  left: calc(100% + (100vw - 100%) / 4);
+}
+
+.cc-watermark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* The loader's own animation (cc-box / cc-c1 / cc-c2 / cc-fade, defined with
+   the loader above), played while the mark is on screen (.is-playing).
+   Gap 1.01 > path length 1: offset 1 is fully undrawn, no hairline slivers. */
+.cc-watermark path {
+  fill: none;
+  stroke-dasharray: 1 1.01;
+  stroke-dashoffset: 1;
+}
+
+.cc-watermark.is-playing svg {
+  animation: cc-fade 2.8s ease-in-out infinite;
+}
+
+.cc-watermark.is-playing .wm-box { animation: cc-box 2.8s cubic-bezier(.65, 0, .35, 1) infinite; }
+.cc-watermark.is-playing .wm-c1  { animation: cc-c1 2.8s cubic-bezier(.65, 0, .35, 1) infinite; }
+.cc-watermark.is-playing .wm-c2  { animation: cc-c2 2.8s cubic-bezier(.65, 0, .35, 1) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-watermark path { stroke-dashoffset: 0; }
+  .cc-watermark.is-playing svg,
+  .cc-watermark.is-playing path { animation: none; }
+  .cc-watermark .wm-sheen { display: none; }
+}
+
+/* Only where the margins can hold a mark beside the 960px column */
+@media (min-width: 1360px) {
+  .cc-watermark {
+    display: block;
+  }
+}
+
 /* ── Pre-reveal state ─────────────────────────────────────────
    `html.fx` is set by an inline script in <head> before first paint,
    so nothing flashes. KEEP IN SYNC with REVEAL_SEL in motion-fx.js.
