@@ -5,12 +5,86 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}Commons Collective{% endblock %}</title>
+  <script>
+    // Motion layer: hide reveal targets before first paint; show everything if motion-fx never arrives.
+    document.documentElement.classList.add('fx');
+    setTimeout(function () { if (!window.__fxReady) document.documentElement.classList.remove('fx'); }, 3000);
+
+    // CC loader: once per visit. Page reveals wait on ccLoaderGate until the curtain lifts.
+    (function () {
+      var first = true;
+      try { first = !sessionStorage.getItem('cc-seen'); sessionStorage.setItem('cc-seen', '1'); } catch (e) {}
+      window.ccLoaderGate = new Promise(function (open) { window.__ccGateOpen = open; });
+      if (first) document.documentElement.classList.add('cc-loading');
+      else window.__ccGateOpen();
+    })();
+  </script>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/modern-style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/motion.css') }}">
   <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo.png') }}" />
   {% block head %}{% endblock %}
 </head>
 
 <body>
+  <div class="cc-loader-overlay" id="ccLoader" role="status" aria-label="Loading">
+    <div class="cc-loader-stage">
+      <svg class="cc-loader" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path class="cc-box" pathLength="1" d="M2 2 H148 V148 H2 Z" />
+        <path class="cc-c1" pathLength="1" d="M88.32 99.14 A20 20 0 1 0 88.32 124.86" />
+        <path class="cc-c2" pathLength="1" d="M135.32 99.14 A20 20 0 1 0 135.32 124.86" />
+      </svg>
+      <div class="cc-loader-word" aria-hidden="true">COMMONS<span>COLLECTIVE</span></div>
+      <div class="cc-loader-rule" aria-hidden="true"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var loader = document.getElementById('ccLoader');
+      var MIN_SHOW = 2500; // at least 5 s: the mark draws twice and ends fully drawn
+      var MAX_SHOW = 8000; // a slow image never holds the page hostage
+      var start = Date.now();
+      var done = false;
+
+      function finish() {
+        if (done) return;
+        done = true;
+        loader.classList.add('is-leaving');
+        // Start the page's own entrance as the curtain begins to lift
+        setTimeout(function () {
+          root.classList.remove('cc-loading');
+          window.__ccGateOpen();
+        }, 300);
+        setTimeout(function () {
+          loader.classList.remove('is-leaving', 'is-showing');
+        }, 1100);
+      }
+
+      if (root.classList.contains('cc-loading')) {
+        window.addEventListener('load', function () {
+          setTimeout(finish, Math.max(0, MIN_SHOW - (Date.now() - start)));
+        });
+        setTimeout(finish, MAX_SHOW);
+      }
+
+      // Forms: show the mark while the server answers (submit only fires once the form is valid)
+      document.addEventListener('submit', function (e) {
+        if (e.defaultPrevented || e.target.hasAttribute('data-no-loader')) return;
+        loader.classList.remove('is-leaving');
+        loader.classList.add('is-showing');
+      });
+
+      // Back/forward cache restores the page as it was left: never come back to a loader
+      window.addEventListener('pageshow', function (e) {
+        if (e.persisted) loader.classList.remove('is-showing', 'is-leaving');
+      });
+
+      window.ccLoader = {
+        show: function () { loader.classList.remove('is-leaving'); loader.classList.add('is-showing'); },
+        hide: function () { loader.classList.remove('is-showing'); }
+      };
+    })();
+  </script>
   <a href="#main-content" class="skip-link">Skip to main content</a>
   <nav class="site-nav">
     <a href="{{ url_for('main.home') }}" class="brand-wrap">
@@ -92,8 +166,18 @@
     const toggle = document.getElementById('navToggle');
     const links = document.getElementById('navLinks');
     toggle.addEventListener('click', function () {
-      const isOpen = links.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      const willOpen = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      if (willOpen) {
+        links.classList.add('open');
+        if (window.FX) window.FX.menuIn(links);
+      } else if (window.FX) {
+        window.FX.menuOut(links, function () {
+          if (toggle.getAttribute('aria-expanded') === 'false') links.classList.remove('open');
+        });
+      } else {
+        links.classList.remove('open');
+      }
     });
 
     document.querySelectorAll('.dropdown-toggle').forEach(function (btn) {
@@ -124,6 +208,8 @@
     });
   </script>
   <script src="{{ url_for('static', filename='js/animations.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/vendor/motion.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/motion-fx.js') }}"></script>
 </body>
 
 </html>

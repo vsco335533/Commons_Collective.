@@ -34,3 +34,6 @@ secret*.ini
 
 # FastAPI specific files (if any standard ones emerge, add here)
 # Currently, it mainly follows Python standards
+
+# Node (motion is vendored to static/js/vendor/motion.min.js)
+node_modules/

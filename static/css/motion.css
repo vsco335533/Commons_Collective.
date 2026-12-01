@@ -1,0 +1,682 @@
+/* ============================================================
+   COMMONS COLLECTIVE — MOTION LAYER
+   Powered by Motion (motion.dev) + Animate UI's motion tokens.
+   Loaded after modern-style.css. JS side: static/js/motion-fx.js
+   ============================================================ */
+
+:root {
+  /* Animate UI curves (references/tokens.md) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);      /* enters / leaves   */
+  --ease-soft: cubic-bezier(0.215, 0.61, 0.355, 1); /* menus, overlays   */
+  --ease-color: cubic-bezier(0.25, 0.1, 0.25, 1);   /* colour changes    */
+  --ease-inout: cubic-bezier(0.77, 0, 0.175, 1);    /* on-screen moves   */
+  --ease-icon: cubic-bezier(0.34, 1.56, 0.64, 1);   /* icon morphs only  */
+}
+
+/* ── CC loader ─────────────────────────────────────────────────
+   Shown on the first page of a visit (html.cc-loading, set in <head>)
+   and while a form submits (.is-showing). Never shown without JS. */
+.cc-loader-overlay {
+  --cc-red: #e8251f;
+  --cc-speed: 2.8s;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  place-items: center;
+  background: var(--black);
+  clip-path: inset(0 0 0 0);
+}
+
+html.cc-loading .cc-loader-overlay,
+.cc-loader-overlay.is-showing {
+  display: grid;
+}
+
+html.cc-loading body {
+  overflow: hidden;
+}
+
+/* Hold the page's own entrance animations until the curtain lifts */
+html.cc-loading .page-wrap *,
+html.cc-loading .page-wrap *::before,
+html.cc-loading .page-wrap *::after {
+  animation-play-state: paused !important;
+}
+
+.cc-loader-stage {
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+  transition: transform 0.5s var(--ease-out), opacity 0.4s var(--ease-out), filter 0.4s var(--ease-out);
+}
+
+.cc-loader {
+  width: 120px;
+  height: 120px;
+  overflow: visible;
+  animation: cc-fade var(--cc-speed) ease-in-out infinite;
+  filter: drop-shadow(0 0 18px rgba(232, 37, 31, 0.35));
+}
+
+.cc-loader path {
+  fill: none;
+  stroke: var(--cc-red);
+  stroke-linecap: square;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.cc-loader .cc-box { stroke-width: 1.5; animation: cc-box var(--cc-speed) cubic-bezier(.65, 0, .35, 1) infinite; }
+.cc-loader .cc-c1  { stroke-width: 4.5; animation: cc-c1 var(--cc-speed) cubic-bezier(.65, 0, .35, 1) infinite; }
+.cc-loader .cc-c2  { stroke-width: 4.5; animation: cc-c2 var(--cc-speed) cubic-bezier(.65, 0, .35, 1) infinite; }
+
+.cc-loader-word {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--white);
+  letter-spacing: 0.06em;
+  animation: cc-word 1s var(--ease-out) 0.7s both;
+}
+
+.cc-loader-word span {
+  color: var(--cc-red);
+}
+
+.cc-loader-rule {
+  width: 140px;
+  height: 2px;
+  background: var(--cc-red);
+  transform-origin: left center;
+  animation: cc-rule 1.6s var(--ease-inout) 0.2s both;
+}
+
+@keyframes cc-box {
+  0% { stroke-dashoffset: 1; }
+  35%, 100% { stroke-dashoffset: 0; }
+}
+
+@keyframes cc-c1 {
+  0%, 25% { stroke-dashoffset: 1; }
+  50%, 100% { stroke-dashoffset: 0; }
+}
+
+@keyframes cc-c2 {
+  0%, 35% { stroke-dashoffset: 1; }
+  60%, 100% { stroke-dashoffset: 0; }
+}
+
+@keyframes cc-fade {
+  0%, 80% { opacity: 1; transform: scale(1); }
+  95% { opacity: 0; transform: scale(.96); }
+  100% { opacity: 0; transform: scale(1); }
+}
+
+@keyframes cc-word {
+  from { opacity: 0; letter-spacing: 0.45em; filter: blur(4px); }
+}
+
+@keyframes cc-rule {
+  from { transform: scaleX(0); }
+}
+
+/* Exit: the mark pushes toward you and dissolves, then the curtain lifts */
+.cc-loader-overlay.is-leaving {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.8s var(--ease-inout) 0.2s;
+}
+
+.cc-loader-overlay.is-leaving .cc-loader-stage {
+  transform: scale(1.15);
+  opacity: 0;
+  filter: blur(6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-loader path { stroke-dashoffset: 0; animation: none; }
+  .cc-loader { animation: cc-pulse 1.6s ease-in-out infinite; }
+  .cc-loader-word, .cc-loader-rule { animation: none; }
+
+  .cc-loader-overlay.is-leaving {
+    clip-path: inset(0 0 0 0);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .cc-loader-overlay.is-leaving .cc-loader-stage {
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes cc-pulse {
+  50% { opacity: .45; }
+}
+
+/* ── Pre-reveal state ─────────────────────────────────────────
+   `html.fx` is set by an inline script in <head> before first paint,
+   so nothing flashes. KEEP IN SYNC with REVEAL_SEL in motion-fx.js.
+   The page's main headings (hero h1, page-header h1) are never hidden. */
+.fx :is(.hero-eyebrow, .hero-divider, .hero-lead, .hero-actions, .hero-stat,
+        .page-header .section-label, .page-header .subtitle,
+        .content-section > *, .article-wrap > *, .body-text > *,
+        .join-grid > *, .cards-grid > .card, .nav-cards > .nav-card,
+        .ways-to-join > .way-item, .dashboard-wrap > *,
+        .footer-inner > *, .footer-bottom) {
+  opacity: 0;
+}
+
+/* ── Cross-page transitions (View Transitions API) ─────────── */
+@view-transition {
+  navigation: auto;
+}
+
+.site-nav {
+  view-transition-name: site-nav;
+}
+
+::view-transition-old(root) {
+  animation: fx-vt-out 0.18s var(--ease-out) both;
+}
+
+::view-transition-new(root) {
+  animation: fx-vt-in 0.4s var(--ease-out) both;
+}
+
+@keyframes fx-vt-out {
+  to { opacity: 0; transform: translateY(-8px); filter: blur(4px); }
+}
+
+@keyframes fx-vt-in {
+  from { opacity: 0; transform: translateY(12px); filter: blur(4px); }
+}
+
+/* ── Scroll progress (gold reading bar under the nav) ──────── */
+.fx-progress {
+  position: fixed;
+  top: calc(var(--nav-h) - 2px);
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+  z-index: 1001;
+  pointer-events: none;
+}
+
+/* ── Navigation ───────────────────────────────────────────── */
+.nav-links {
+  position: relative;
+}
+
+/* One underline gliding between links (Animate UI "Highlight") */
+.fx-nav-indicator {
+  position: absolute;
+  left: 0;
+  bottom: 14px;
+  width: 1px;
+  height: 2px;
+  background: var(--red);
+  transform-origin: left center;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.nav-links > li > a,
+.nav-links > li > .dropdown-toggle {
+  transition: color 0.2s var(--ease-color);
+}
+
+.site-nav .brand-logo {
+  transition: opacity 0.2s, transform 0.5s var(--ease-icon);
+}
+
+/* Dropdown: grows from its trigger at 0.9 on transition.menu (0.22s ease.soft) */
+@media (min-width: 901px) {
+  .dropdown-menu {
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    transform: scale(0.9);
+    transform-origin: top left;
+    transition:
+      opacity 0.22s var(--ease-soft),
+      transform 0.22s var(--ease-soft),
+      visibility 0s linear 0.22s;
+  }
+
+  .dropdown.open .dropdown-menu {
+    visibility: visible;
+    opacity: 1;
+    transform: scale(1);
+    transition:
+      opacity 0.22s var(--ease-soft),
+      transform 0.22s var(--ease-soft),
+      visibility 0s;
+  }
+
+  .nav-links .dropdown-toggle::after {
+    content: '▾';
+    display: inline-block;
+    margin-left: 0.3em;
+    transition: transform 0.25s var(--ease-out);
+  }
+
+  .dropdown.open .dropdown-toggle::after {
+    transform: rotate(180deg);
+  }
+}
+
+/* modern-style.css opens on any :hover — reapply only for real hover pointers */
+@media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+  .dropdown:hover .dropdown-menu {
+    visibility: visible;
+    opacity: 1;
+    transform: scale(1);
+    transition:
+      opacity 0.22s var(--ease-soft),
+      transform 0.22s var(--ease-soft),
+      visibility 0s;
+  }
+
+  .dropdown:hover .dropdown-toggle::after {
+    transform: rotate(180deg);
+  }
+}
+
+@media (min-width: 901px) and (hover: none) {
+  .dropdown:hover:not(.open) .dropdown-menu {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .fx-nav-indicator {
+    display: none;
+  }
+
+  .dropdown.open .dropdown-menu {
+    animation: fx-drop-in 0.22s var(--ease-soft) both;
+  }
+}
+
+@keyframes fx-drop-in {
+  from { opacity: 0; transform: translateY(-6px); }
+}
+
+.dropdown-menu a {
+  transition: background-color 0.2s var(--ease-color), color 0.2s var(--ease-color);
+}
+
+/* Hamburger morphs into a cross */
+.nav-toggle span {
+  transition: transform 0.4s var(--ease-icon), opacity 0.2s var(--ease-out);
+  transform-origin: center;
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.nav-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ── Hero ─────────────────────────────────────────────────── */
+.hero-inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* The commons network: canvas behind the hero */
+.fx-hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+
+.hero-divider {
+  transform-origin: left center;
+}
+
+/* Glint across COLLECTIVE (Animate UI "Shimmering Text") */
+.fx .hero h1 em {
+  background: linear-gradient(100deg,
+      var(--red) 0%, var(--red) 40%,
+      #ff9a7a 50%,
+      var(--red) 60%, var(--red) 100%);
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.fx .hero h1 em.is-playing {
+  animation: fx-glint 7s var(--ease-out) 0.6s infinite;
+}
+
+/* One glint across inner-page titles on arrival */
+.fx .page-header h1 {
+  background: linear-gradient(100deg,
+      var(--white) 0%, var(--white) 40%,
+      var(--gold) 50%,
+      var(--white) 60%, var(--white) 100%);
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: fx-glint-once 1.6s var(--ease-out) 0.35s both;
+}
+
+@keyframes fx-glint {
+  0% { background-position: 100% 0; }
+  22%, 100% { background-position: 0% 0; }
+}
+
+@keyframes fx-glint-once {
+  from { background-position: 100% 0; }
+  to { background-position: 0% 0; }
+}
+
+/* Page header rule draws itself in */
+.fx .page-header::after {
+  transform-origin: left center;
+  animation: fx-rule-x 0.9s var(--ease-out) 0.15s both;
+}
+
+@keyframes fx-rule-x {
+  from { transform: scaleX(0); }
+}
+
+/* ── Counting numbers ─────────────────────────────────────── */
+.fx-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ── Section titles: word-by-word rise (Animate UI "Splitting Text") */
+.fx-word {
+  display: inline-block;
+}
+
+/* ── Rules that draw in once revealed ─────────────────────── */
+.fx :is(.pull-quote, .part-header, .article-wrap blockquote) {
+  position: relative;
+  border-left-color: transparent;
+}
+
+.fx :is(.pull-quote, .part-header, .article-wrap blockquote)::before {
+  content: '';
+  position: absolute;
+  left: -2px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--red);
+  transform: scaleY(0);
+  transform-origin: top center;
+  transition: transform 0.7s var(--ease-out) 0.1s;
+}
+
+.fx .article-wrap blockquote::before {
+  background: var(--gold);
+}
+
+.fx :is(.toc, .notice-card, .declaration-form-header) {
+  position: relative;
+  border-top-color: transparent;
+}
+
+.fx :is(.toc, .notice-card, .declaration-form-header)::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  top: -2px;
+  height: 2px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.8s var(--ease-out) 0.1s;
+}
+
+.fx :is(.notice-card, .declaration-form-header)::before {
+  background: var(--gold);
+}
+
+.fx .is-in::before {
+  transform: none;
+}
+
+/* ── Cards: pointer spotlight + top rule ─────────────────── */
+.fx-spot {
+  position: relative;
+  isolation: isolate;
+}
+
+.fx-spot::before,
+.fx-spot::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.fx-spot::before {
+  inset: 0;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(204, 31, 31, 0.16), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.25s var(--ease-color);
+}
+
+.fx-spot::after {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.card-num {
+  transition: color 0.25s var(--ease-color);
+}
+
+.nav-card .nc-arrow {
+  display: inline-block;
+  transition: transform 0.3s var(--ease-out), letter-spacing 0.3s var(--ease-out);
+}
+
+.toc a,
+.footer-col ul a {
+  display: inline-block;
+  transition: color 0.2s var(--ease-color), transform 0.25s var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fx-spot:hover::before {
+    opacity: 1;
+  }
+
+  .fx-spot:hover::after {
+    transform: scaleX(1);
+  }
+
+  .card:hover .card-num {
+    color: var(--red);
+  }
+
+  .nav-card:hover .nc-arrow {
+    transform: translateX(6px);
+  }
+
+  .toc a:hover,
+  .footer-col ul a:hover {
+    transform: translateX(4px);
+  }
+
+  .site-nav .brand-wrap:hover .brand-logo {
+    transform: rotate(-8deg);
+  }
+}
+
+/* ── Buttons: ripple + shine (Animate UI "Ripple Button", "Shine") */
+.btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.fx-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: currentColor;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%);
+  transform: translateX(-110%);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover::after {
+    transform: translateX(110%);
+    transition: transform 0.75s var(--ease-out);
+  }
+}
+
+/* ── Forms ────────────────────────────────────────────────── */
+.form-group label {
+  transition: color 0.2s var(--ease-color);
+}
+
+.form-group:focus-within label {
+  color: var(--red-text);
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  transition: border-color 0.2s var(--ease-color), box-shadow 0.25s var(--ease-out);
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  box-shadow: 0 0 0 3px rgba(204, 31, 31, 0.18);
+}
+
+/* ── Dashboard ────────────────────────────────────────────── */
+.tabs {
+  position: relative;
+}
+
+.tabs.has-indicator .tab-link.active {
+  border-bottom-color: transparent;
+}
+
+.fx-tab-indicator {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 1px;
+  height: 2px;
+  background: var(--red);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.dashboard-table tbody tr {
+  transition: background-color 0.2s var(--ease-color);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dashboard-table tbody tr:hover {
+    background: rgba(242, 237, 226, 0.035);
+  }
+}
+
+/* ── Reduced motion: fades stay, movement goes ─────────────── */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-name: fx-fade;
+  }
+
+  .fx .hero h1 em.is-playing,
+  .fx .page-header h1 {
+    animation: none;
+  }
+
+  .fx .page-header::after {
+    animation: none;
+  }
+
+  .fx :is(.pull-quote, .part-header, .article-wrap blockquote, .toc, .notice-card, .declaration-form-header)::before,
+  .fx-spot::after,
+  .btn-primary::after,
+  .nav-toggle span,
+  .nav-links .dropdown-toggle::after,
+  .site-nav .brand-logo {
+    transition: none;
+  }
+
+  .fx :is(.pull-quote, .part-header, .article-wrap blockquote, .toc, .notice-card, .declaration-form-header)::before {
+    transform: none;
+  }
+
+  .btn-primary::after {
+    display: none;
+  }
+
+  .dropdown-menu,
+  .dropdown.open .dropdown-menu,
+  .dropdown:hover .dropdown-menu {
+    transform: none !important;
+  }
+
+  .dropdown.open .dropdown-menu {
+    animation-name: fx-fade;
+  }
+
+  .nav-card:hover .nc-arrow,
+  .toc a:hover,
+  .footer-col ul a:hover,
+  .site-nav .brand-wrap:hover .brand-logo {
+    transform: none;
+  }
+}
+
+@keyframes fx-fade {
+  from { opacity: 0; }
+}
